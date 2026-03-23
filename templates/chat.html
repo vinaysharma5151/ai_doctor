@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AI Health Consult</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-center border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-6 bg-white dark:bg-slate-900 sticky top-0 z-10">
+                <div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+                    <div class="size-8 text-primary">
+                        <span class="material-symbols-outlined text-[32px]">local_hospital</span>
+                    </div>
+                    <h2 class="text-2xl font-bold leading-tight tracking-[-0.015em]">AI Doctor Voice Consult</h2>
+                </div>
+            </header>
+            <div class="flex flex-1 justify-center py-6 px-4">
+                <div class="layout-content-container flex max-w-[1400px] flex-1 gap-6">
+                    <!-- Left Column: Conversation -->
+                    <main
+                        class="flex flex-col flex-1 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 relative min-h-[600px] overflow-hidden">
+                        <div
+                            class="flex flex-wrap justify-center text-center gap-3 p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                            <div class="flex min-w-72 flex-col gap-1">
+                                <h1 class="text-2xl font-bold leading-tight">Conversation</h1>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Live
+                                    voice analysis</p>
+                            </div>
+                        </div>
+                        <div id="chatContainer" class="flex-1 overflow-y-auto p-8 flex flex-col gap-6 pb-24">
+                            <ul id="consultationList"
+                                class="list-none space-y-6 text-slate-900 dark:text-slate-100 text-lg">
+                                <!-- Interactions added here -->
+                            </ul>
+                        </div>
+                    </main>
+
+                    <!-- Right Column: Live Table -->
+                    <aside
+                        class="flex flex-col w-[450px] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div
+                            class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                            <h2 class="text-xl font-bold">Patient Record (Live)</h2>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">Extracted insights</p>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-4">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">
+                                        <th class="py-2 px-3 border-b border-slate-100 dark:border-slate-800">Field</th>
+                                        <th class="py-2 px-3 border-b border-slate-100 dark:border-slate-800">
+                                            Observation</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientTableBody" class="text-sm">
+                                    <tr id="row-name">
+                                        <td
+                                            class="py-3 px-3 font-medium border-b border-slate-100 dark:border-slate-800">
+                                            Name</td>
+                                        <td class="py-3 px-3 border-b border-slate-100 dark:border-slate-800 text-slate-500 italic"
+                                            id="val-name">Waiting...</td>
+                                    </tr>
+                                    <tr id="row-age">
+                                        <td
+                                            class="py-3 px-3 font-medium border-b border-slate-100 dark:border-slate-800">
+                                            Age</td>
+                                        <td class="py-3 px-3 border-b border-slate-100 dark:border-slate-800 text-slate-500 italic"
+                                            id="val-age">Waiting...</td>
+                                    </tr>
+                                    <!-- Dynamic rows will be prepended here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div
+                            class="p-4 bg-slate-50 dark:bg-slate-800/20 border-t border-slate-200 dark:border-slate-800">
+                            <div
+                                class="flex items-center gap-2 text-green-600 dark:text-green-400 text-xs font-bold uppercase">
+                                <span class="relative flex h-2 w-2">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                </span>
+                                Real-time syncing active
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3">
+                <button id="startConsultationBtn"
+                    class="flex items-center justify-center gap-3 px-10 py-5 rounded-full bg-primary text-white hover:bg-primary/90 transition-all shadow-2xl shadow-primary/40 text-xl font-bold scale-100 hover:scale-105 active:scale-95">
+                    <span class="material-symbols-outlined text-3xl">mic</span>
+                    <span id="btnText">Start Consultation</span>
+                </button>
+                <div
+                    class="bg-white/80 dark:bg-slate-900/80 backdrop-blur px-4 py-1 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <p id="statusText" class="text-sm font-medium text-slate-600 dark:text-slate-300">Tap to begin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const consultationList = document.getElementById('consultationList');
+        const startBtn = document.getElementById('startConsultationBtn');
+        const btnText = document.getElementById('btnText');
+        const statusText = document.getElementById('statusText');
+
+        let isConsultationActive = false;
+        let isRecording = false;
+        let currentQuestionLi = null;
+
+        // Use tojson for safe data injection
+        const initialGreetingStr = {{ initial_greeting | tojson | safe }};
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'hi-IN';
+
+            recognition.onstart = () => {
+                isRecording = true;
+                statusText.textContent = "Listening... (speak your answer)";
+                startBtn.classList.replace("bg-primary", "bg-red-500");
+                startBtn.classList.replace("hover:bg-primary/90", "hover:bg-red-600");
+                startBtn.classList.replace("shadow-primary/30", "shadow-red-500/30");
+                startBtn.querySelector('.material-symbols-outlined').textContent = "radio_button_checked";
+                btnText.textContent = "Listening";
+            };
+
+            recognition.onresult = async (event) => {
+                const transcript = event.results[0][0].transcript;
+                addUserAnswer(transcript);
+                recognition.stop();
+                statusText.textContent = "Doctor is thinking...";
+                updateButtonState("waiting");
+
+                try {
+                    const res = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: transcript })
+                    });
+                    const data = await res.json();
+
+                    if (data.ready || (data.response && data.response.includes("[READY_FOR_DIAGNOSIS]"))) {
+                        let fullMsg = data.response;
+                        let engMsg = fullMsg.split("[HINDI]")[0].replace("[READY_FOR_DIAGNOSIS]", "").trim();
+                        let hinMsg = fullMsg.includes("[HINDI]") ? fullMsg.split("[HINDI]")[1].replace("[READY_FOR_DIAGNOSIS]", "").trim() : engMsg;
+
+                        if (engMsg) {
+                            addDoctorQuestion(engMsg);
+                            speak(hinMsg, () => {
+                                statusText.textContent = "Generating report...";
+                                generateReport();
+                            });
+                        } else {
+                            generateReport();
+                        }
+                    } else {
+                        let fullMsg = data.response;
+                        let engMsg = fullMsg.split("[HINDI]")[0].trim();
+                        let hinMsg = fullMsg.includes("[HINDI]") ? fullMsg.split("[HINDI]")[1].trim() : engMsg;
+
+                        addDoctorQuestion(engMsg);
+                        speak(hinMsg, () => {
+                            if (isConsultationActive) recognition.start();
+                        });
+                    }
+                } catch (err) {
+                    console.error("AI Comm Error:", err);
+                    statusText.textContent = "Error occurred. Please click to try again.";
+                    updateButtonState("active");
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error("STT Error:", event.error);
+                if (event.error !== 'no-speech') {
+                    statusText.textContent = "Mic error: " + event.error;
+                } else {
+                    statusText.textContent = "No speech heard. Click to try again.";
+                }
+                updateButtonState("active");
+                isRecording = false;
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                if (statusText.textContent === "Listening... (speak your answer)") {
+                    updateButtonState("active");
+                    statusText.textContent = "Stopped listening.";
+                }
+            };
+        }
+
+        function speak(text, onEnd) {
+            if (!text) { onEnd(); return; }
+            // If the text still contains the full response, try to extract Hindi
+            let speakingText = text.includes("[HINDI]") ? text.split("[HINDI]")[1].split("[READY_FOR_DIAGNOSIS]")[0].trim() : text;
+            
+            const utterance = new SpeechSynthesisUtterance(speakingText.replace(/\*\*/g, '').replace(/_/g, ''));
+            utterance.lang = 'hi-IN'; // Set to Hindi
+            utterance.onstart = () => {
+                statusText.textContent = "Doctor is speaking...";
+                updateButtonState("speaking");
+            };
+            utterance.onend = onEnd;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function addDoctorQuestion(text) {
+            const li = document.createElement('li');
+            li.className = "font-bold text-primary mb-2 list-none transform transition-all duration-300 translate-x-0 opacity-100";
+            li.innerHTML = `<span class="text-slate-900 dark:text-slate-100">• ${text}</span><ul class="ml-6 mt-1 space-y-1 text-slate-700 dark:text-slate-300 font-normal user-answers list-none"></ul>`;
+            consultationList.appendChild(li);
+            currentQuestionLi = li;
+
+            // Add to table as well
+            addToTable(text, "...");
+
+            const container = document.getElementById('chatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addUserAnswer(text) {
+            if (!currentQuestionLi) return;
+            const al = currentQuestionLi.querySelector('.user-answers');
+            const li = document.createElement('li');
+            li.className = "animate-in fade-in slide-in-from-left-2 duration-300";
+            li.innerHTML = `<span class="text-primary font-medium">↳ You:</span> ${text}`;
+            al.appendChild(li);
+
+            // Update last table entry
+            updateLatestTableEntry(text);
+
+            // Try to extract name/age
+            extractData(text);
+
+            const container = document.getElementById('chatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addToTable(q, a) {
+            const tbody = document.getElementById('patientTableBody');
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors latest-entry";
+            tr.innerHTML = `
+                <td class="py-3 px-3 border-b border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 max-w-[150px] truncate">${q}</td>
+                <td class="py-3 px-3 border-b border-slate-100 dark:border-slate-800 font-semibold text-primary overflow-wrap-anywhere">${a}</td>
+            `;
+            // Keep Name/Age at top, prepend others after them
+            const ageRow = document.getElementById('row-age');
+            ageRow.after(tr);
+        }
+
+        function updateLatestTableEntry(a) {
+            const entry = document.querySelector('.latest-entry');
+            if (entry) {
+                const valCell = entry.cells[1];
+                valCell.textContent = a;
+                valCell.classList.remove('text-slate-500', 'italic');
+                entry.classList.remove('latest-entry');
+            }
+        }
+
+        function extractData(text) {
+            const lowerText = text.toLowerCase();
+
+            // Simple heuristics for Name/Age
+            if (lowerText.includes("my name is ") || lowerText.includes("i am called ")) {
+                const name = text.split(/is |called /i)[1].split(/[. ,]/)[0];
+                document.getElementById('val-name').textContent = name;
+                document.getElementById('val-name').className = "py-3 px-3 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-slate-100";
+            }
+
+            const ageMatch = text.match(/(\d+)\s*(years|yr|years old)/i) || text.match(/i am (\d+)/i);
+            if (ageMatch) {
+                const age = ageMatch[1];
+                document.getElementById('val-age').textContent = age;
+                document.getElementById('val-age').className = "py-3 px-3 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-slate-100";
+            }
+        }
+
+        function updateButtonState(state) {
+            startBtn.disabled = (state === "waiting" || state === "speaking");
+            if (state === "active") {
+                startBtn.className = "flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-primary text-white hover:bg-primary/90 transition-all shadow-lg shadow-primary/30 text-lg font-bold";
+                startBtn.querySelector('.material-symbols-outlined').textContent = "mic";
+                btnText.textContent = isConsultationActive ? "Tap to Speak" : "Start Consultation";
+                startBtn.classList.remove("animate-pulse");
+            } else {
+                startBtn.className = "flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-slate-400 text-white transition-all text-lg font-bold opacity-70 cursor-not-allowed";
+                startBtn.querySelector('.material-symbols-outlined').textContent = state === "waiting" ? "hourglass_empty" : "volume_up";
+                btnText.textContent = state === "waiting" ? "Thinking..." : "Doctor Speaking";
+                if (state === "speaking") startBtn.classList.add("animate-pulse");
+            }
+        }
+
+        async function generateReport() {
+            const res = await fetch('/api/generate_report', { method: 'POST' });
+            if (res.ok) window.location.href = '/report';
+        }
+
+        startBtn.addEventListener('click', () => {
+            if (!isConsultationActive) {
+                isConsultationActive = true;
+                let fullMsg = initialGreetingStr;
+                let engMsg = fullMsg.split("[HINDI]")[0].trim();
+                let hinMsg = fullMsg.includes("[HINDI]") ? fullMsg.split("[HINDI]")[1].trim() : engMsg;
+
+                addDoctorQuestion(engMsg);
+                speak(hinMsg, () => { recognition.start(); });
+            } else if (!isRecording) {
+                recognition.start();
+            }
+        });
+    </script>
+</body>
+
+</html>

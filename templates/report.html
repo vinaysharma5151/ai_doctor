@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Consultation Final Report Summary - AI Doctor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen antialiased">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-white dark:bg-slate-900 shadow-sm sticky top-0 z-10">
+                <div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+                    <div class="size-6 text-primary">
+                        <span class="material-symbols-outlined text-[24px]">medical_services</span>
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight tracking-tight">AI Doctor</h2>
+                </div>
+                <div class="flex flex-1 justify-end gap-8">
+                    <nav class="flex items-center gap-9 hidden md:flex">
+                        <a class="text-sm font-medium leading-normal hover:text-primary transition-colors"
+                            href="#">Dashboard</a>
+                        <a class="text-sm font-medium leading-normal hover:text-primary transition-colors"
+                            href="#">Patients</a>
+                        <a class="text-sm font-medium leading-normal text-primary" href="#">Consultations</a>
+                        <a class="text-sm font-medium leading-normal hover:text-primary transition-colors"
+                            href="#">Settings</a>
+                    </nav>
+                    <button
+                        class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 text-white text-sm font-bold leading-normal tracking-wide transition-colors shadow-sm">
+                        <span class="material-symbols-outlined mr-2 text-[18px]">download</span>
+                        <span class="truncate">Export Report</span>
+                    </button>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20"
+                        data-alt="Doctor profile picture placeholder"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_ueZNQ_W1sM-aoRu0VgQ8suzKUpM6kklqM6nn2fHzIevKTmK4xl6G-XJl5CVmI19NnHCK68gdlB4Y5bLyHBeMCYRf6ZuyWDFE0EsfIwxVho2_X7z6YKRuAy0JVEXwRin49icdb4N_6LoRlgWsf4smlgZThSwqC2sKfVRjqGLSrvzl7bHFu5v8gUPoi2wmFCJBVnC1W6UH2sHnQmZQjAEJuWO5Tmi8nJkxC26GSuCbgQld0zVjT3YuwrnarJxJfYJxYH0ucL2cmjM");'>
+                    </div>
+                </div>
+            </header>
+            <main class="flex flex-1 justify-center py-8 px-4 sm:px-8 lg:px-40">
+                <div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+                    <div
+                        class="flex flex-wrap justify-between items-end gap-4 p-4 mb-6 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex min-w-72 flex-col gap-2">
+                            <h1 class="tracking-tight text-3xl font-bold leading-tight">Consultation Final Report
+                                Summary</h1>
+                            <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                <span>Patient: John Doe</span>
+                                <span class="mx-2 text-slate-300 dark:text-slate-600">|</span>
+                                <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                <span>Date: October 24, 2023</span>
+                                <span class="mx-2 text-slate-300 dark:text-slate-600">|</span>
+                                <span class="material-symbols-outlined text-[16px]">tag</span>
+                                <span>ID: #AD-2023-1024-JD</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:text-green-300">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-bold leading-tight tracking-tight px-4 pb-4 pt-2">Diagnostic Details</h2>
+                    <div class="px-4 pb-8 @container">
+                        <div
+                            class="flex overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                                        <th
+                                            class="px-6 py-4 text-slate-900 dark:text-slate-100 w-1/3 text-sm font-semibold uppercase tracking-wider">
+                                            <div class="flex items-center gap-2">
+                                                <span
+                                                    class="material-symbols-outlined text-primary text-[20px]">assignment_ind</span>
+                                                Patient Information
+                                            </div>
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-slate-900 dark:text-slate-100 w-1/3 text-sm font-semibold uppercase tracking-wider border-l border-slate-200 dark:border-slate-800">
+                                            <div class="flex items-center gap-2">
+                                                <span
+                                                    class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+                                                Diagnosis Analysis
+                                            </div>
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-slate-900 dark:text-slate-100 w-1/3 text-sm font-semibold uppercase tracking-wider border-l border-slate-200 dark:border-slate-800">
+                                            <div class="flex items-center gap-2">
+                                                <span
+                                                    class="material-symbols-outlined text-primary text-[20px]">healing</span>
+                                                Treatment &amp; Advice
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <style>
+                                        .prose ul {
+                                            list-style-type: disc;
+                                            margin-left: 1.5rem;
+                                        }
+
+                                        .prose p {
+                                            margin-bottom: 0.5rem;
+                                        }
+
+                                        .prose strong {
+                                            font-weight: 600;
+                                            color: #0f172a;
+                                        }
+
+                                        .dark .prose strong {
+                                            color: #f8fafc;
+                                        }
+                                    </style>
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                                        <td class="px-6 py-4 align-top prose text-slate-600 dark:text-slate-400">
+                                            {{ patient_info | safe }}
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 align-top border-l border-slate-200 dark:border-slate-800 prose text-slate-600 dark:text-slate-400">
+                                            {{ diagnosis | safe }}
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 align-top border-l border-slate-200 dark:border-slate-800 prose text-slate-600 dark:text-slate-400">
+                                            {{ treatment | safe }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-end gap-3 px-4 py-4 border-t border-slate-200 dark:border-slate-800 mt-auto">
+                        <button
+                            class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-bold leading-normal tracking-wide transition-colors shadow-sm border border-slate-300 dark:border-slate-600">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">print</span>
+                            <span class="truncate">Print Report</span>
+                        </button>
+                        <button
+                            class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 text-white text-sm font-bold leading-normal tracking-wide transition-colors shadow-sm">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">send</span>
+                            <span class="truncate">Email to Patient</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
